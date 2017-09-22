@@ -8,7 +8,23 @@ On the other device, run `sunkhronos connect` while specifying the folder to syn
 
 Both folders will now be in sync.
 
-**Note**: Nested folders will not be synced. Only files which are the immediate children of the folder will be synced.
+**Note**: _Nested folders will not be synced. Only files which are the immediate children of the folder will be synced._
+
+## How it works
+
+The application works on client-server model but, is planned to be extensible to a P2P model. Messages between the client and server are sent as `json` where each json message must have a `type` key and may or may not have other data. 
+
+The sunkhronos protocol works in the following way:
+
+1. The client initiates the sync by connecting to the server and sending a message of type `changes` along with the changes that have happened on the client device since the last sync. If this is the first time the devices are syncing, then the changes data will list all the files present on the client's folder.
+2. On receiving the `changes` message, the server identifies the the changes that have happened on the server device since the last sync in the same manner as the client.
+3. The server then determines the actions that need to be performed on both the client and the server in order to arrive at a synchronised state.
+4. The server sends a message of type `actions` to the client containing the actions that need to be performed on the client and a list of files whose contents the server requires in order to determine what should be written to the files in order to sync them.
+5. The client replies with a message of type `data` containing the contents of all the files required by the server.
+6. The server then determines what data should be written in each file that needs to be acted upon on both the client and the server.
+7. The server sends a message of type `data` to the client containing the contents of the files the client needs in order to perform the actions it had previously received.
+8. The client replies with a message of type `end` to close the connection with the server and performs the actions required to sync its folder with the server's folder.
+9. The server closes its connection to the client and performs the actions required to sync its folder with the client's folder.
 
 ## Scenarios
 
