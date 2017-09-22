@@ -23,8 +23,8 @@ The sunkhronos protocol works in the following way:
 5. The client replies with a message of type `data` containing the contents of all the files required by the server.
 6. The server then determines what data should be written in each file that needs to be acted upon on both the client and the server.
 7. The server sends a message of type `data` to the client containing the contents of the files the client needs in order to perform the actions it had previously received.
-8. The client replies with a message of type `end` to close the connection with the server and performs the actions required to sync its folder with the server's folder.
-9. The server closes its connection to the client and performs the actions required to sync its folder with the client's folder.
+8. The client replies with a message of type `end` to close the connection with the server and performs the actions required to sync its folder with the server's folder. Once this is done, the client updates it's last sync state and creates a backup copy of the files in the folder.
+9. The server closes its connection to the client and performs the actions required to sync its folder with the client's folder. Once this is done, the server updates it's last sync state and creates a backup copy of the files in the folder.
 
 ## Scenarios
 
